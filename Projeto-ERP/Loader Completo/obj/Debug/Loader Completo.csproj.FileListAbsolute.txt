@@ -1,0 +1,14 @@
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\bin\Debug\Loader Completo.exe.config
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\bin\Debug\Loader Completo.exe
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\bin\Debug\Loader Completo.pdb
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\bin\Debug\Guna.UI2.dll
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader Completo.csproj.AssemblyReference.cache
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader_Completo.Properties.Resources.resources
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader Completo.csproj.GenerateResource.cache
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader Completo.csproj.CoreCompileInputs.cache
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader C.D3A768DA.Up2Date
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader Completo.exe
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader Completo.pdb
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader_Completo.Login.resources
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader_Completo.Registro.resources
+C:\Users\Taliuli\source\repos\Loader Completo\Loader Completo\obj\Debug\Loader_Completo.SplashScreen.resources
