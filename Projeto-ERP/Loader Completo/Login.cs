@@ -1,14 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.UI.WebControls.WebParts;
 using System.Windows.Forms;
 
 namespace Loader_Completo
@@ -33,58 +24,59 @@ namespace Loader_Completo
 
         private void guna2HtmlLabel1_Click(object sender, EventArgs e)
         {
-            // Liga a tela de login com a de registro.
-            Registro registroForm = new Registro();
-            this.Hide();
-            registroForm.Show();
-
+            using (var registro = new Registro())
+            {
+                registro.ShowDialog(this);
+            }
         }
 
         private void log_Click(object sender, EventArgs e)
         {
-            SplashScreen splashScreen = new SplashScreen();
-            this.Hide();
-            splashScreen.Show();
+            string usuario = guna2TextBox1.Text;
+            string senha = guna2TextBox2.Text;
+            string nomeUsuario;
+            const string conexao = @"Server=(localdb)\MSSQLLocalDB; Database=SistemaLogin; Integrated Security=True; TrustServerCertificate=True;";
+            const string consulta = "SELECT COALESCE(NULLIF(nomeUsuario, ''), usuario) FROM Usuarios WHERE usuario = @user AND senha = @pass";
 
-
+            try
             {
-                string user = guna2TextBox1.Text;
-                string pass = guna2TextBox2.Text;
-
-                string connectionString = @"Server=(localdb)\MSSQLLocalDB; Database=SistemaLogin; Integrated Security=True; TrustServerCertificate=True;";
-
-                // O comando agora é SELECT para buscar os dados
-                string query = "SELECT COUNT(*) FROM Usuarios WHERE usuario = @user AND senha = @pass";
-
-                using (SqlConnection connection = new SqlConnection(connectionString))
+                using (var connection = new SqlConnection(conexao))
+                using (var command = new SqlCommand(consulta, connection))
                 {
-                    try
-                    {
-                        connection.Open();
-                        SqlCommand command = new SqlCommand(query, connection);
-                        command.Parameters.AddWithValue("@user", user);
-                        command.Parameters.AddWithValue("@pass", pass);
-
-                        int count = (int)command.ExecuteScalar(); // Pega o resultado do SELECT COUNT
-
-                        if (count > 0)
-                        {
-                            MessageBox.Show("Bem-vindo ao sistema!");
-                            // Aqui você abriria o seu Painel Principal
-                            // FormPainel painel = new FormPainel();
-                            // painel.Show();
-                            // this.Hide();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Usuário ou senha incorretos.");
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Erro ao autenticar: " + ex.Message);
-                    }
+                    command.Parameters.AddWithValue("@user", usuario);
+                    command.Parameters.AddWithValue("@pass", senha);
+                    connection.Open();
+                    nomeUsuario = command.ExecuteScalar() as string;
                 }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(this, "Erro ao autenticar: " + ex.Message, "Projeto ERP",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (nomeUsuario == null)
+            {
+                MessageBox.Show(this, "Usuário ou senha incorretos.", "Projeto ERP",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                guna2TextBox2.Focus();
+                return;
+            }
+
+            guna2TextBox2.Clear();
+            Hide();
+            try
+            {
+                using (var painel = new PainelPrincipal(nomeUsuario))
+                {
+                    painel.ShowDialog();
+                }
+            }
+            finally
+            {
+                Show();
+                guna2TextBox2.Focus();
             }
         }
     }

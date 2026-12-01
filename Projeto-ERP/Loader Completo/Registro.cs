@@ -21,22 +21,16 @@ namespace Loader_Completo
 
         private void guna2PictureBox2_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            Close();
         }
 
         private void guna2HtmlLabel1_Click(object sender, EventArgs e)
         {
-            // Liga a tela de registro com a de login.
-            Login loginForm = new Login();
-            this.Hide();
-            loginForm.Show();
+            Close();
         }
 
         private void guna2GradientButton1_Click(object sender, EventArgs e)
         {
-            Registro registroForm = new Registro();
-            registroForm.Show();
-
             // 1. Pegando os dados 
             string user = guna2TextBox1.Text;
             string pass = guna2TextBox2.Text;
@@ -62,6 +56,7 @@ namespace Loader_Completo
 
                     comando.ExecuteNonQuery();
                     MessageBox.Show("Usuário registrado com sucesso!");
+                    Close();
                 }
                 catch (Exception ex)
                 {
