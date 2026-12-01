@@ -1,0 +1,25 @@
+# Roteiro do ERP
+
+## Primeiro ciclo
+
+- [x] Painel, login e cadastro de produtos com o estilo visual definido no guia de UI e UX.
+- [x] Clientes e fornecedores básicos, compra com recebimento e título a pagar, venda com reserva, expedição e título a receber.
+- [x] Consulta de saldo por depósito, liberações de reserva em cancelamento e baixa integral de títulos.
+- [x] Histórico de entradas e saídas por pedido e resumo de compras e vendas por período com CSV.
+- [ ] Completar cadastros de empresas, filiais, serviços, categorias, unidades, tabelas de preço, condições de pagamento e transportadoras.
+- [ ] Permitir pedidos com vários itens, recebimentos parciais, devoluções, descontos, cotações e alçadas de aprovação.
+- [ ] Administração de depósitos, transferência, ajustes, inventário e mínimos. Avaliar lote, validade e números de série.
+- [ ] Parcelas, caixa e bancos, conciliação, centros de custo, contas vencidas, fluxo de caixa e relatórios com filtros e exportação.
+
+## Implantação e segurança
+
+- [x] Hash de senha com salt, bloqueio temporário, cadastro pendente, permissões de consulta e gravação e trilha de auditoria inicial.
+- [ ] Definir as permissões por cargo e filial, recuperação de contas, política de retenção da auditoria e backups com restauração testada.
+- [ ] Mover autenticação e operações para um serviço intermediário, restringir o acesso direto ao banco e validar a segurança antes do uso multiusuário.
+- [ ] Validar escala do Windows, teclado e leitor de tela. Completar instalação, atualização, importação e exportação.
+
+## Módulos por operação
+
+- [ ] Fiscal e contabilidade. Definir regime, localidades, documentos necessários, integração, plano de contas, fechamento e relatórios contábeis.
+- [ ] Avaliar produção, PDV, logística, serviços, CRM, RH e folha, patrimônio e manutenção.
+- [ ] Definir integrações com bancos, pagamentos, e-commerce, marketplaces, contabilidade e planilhas.
