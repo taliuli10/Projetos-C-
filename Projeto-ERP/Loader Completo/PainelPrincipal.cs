@@ -94,6 +94,27 @@ namespace Loader_Completo
                 Margin = Padding.Empty
             }, 0, 1);
 
+            var produtos = new Guna2GradientButton
+            {
+                Text = "Produtos",
+                Size = new Size(136, 40),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left,
+                BorderRadius = 6,
+                FillColor = Color.RoyalBlue,
+                FillColor2 = AzulEscuro,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Margin = new Padding(0, 22, 0, 0)
+            };
+            produtos.Click += (sender, args) =>
+            {
+                using (var tela = new Produtos())
+                {
+                    tela.ShowDialog(this);
+                }
+            };
+            areaTrabalho.Controls.Add(produtos, 0, 2);
+
             Controls.Add(areaTrabalho);
             Controls.Add(faixaAzul);
             Controls.Add(cabecalho);
