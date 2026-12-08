@@ -19,7 +19,7 @@
 - [x] Relatórios de estoque por local, abaixo do mínimo, compras a receber, vendas por cliente e fluxo previsto, com exportação CSV.
 - [x] Condições de pagamento e parcelamento de títulos com baixas individuais e conciliação.
 - [x] Centros de custo, classificação de pedidos e relatório financeiro por centro.
-- [ ] Margem por produto.
+- [x] Margem comercial estimada por produto e período, incluindo devoluções e indicação de custo indisponível.
 
 ## Implantação e segurança
 
