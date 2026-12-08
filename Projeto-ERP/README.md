@@ -1,5 +1,7 @@
 # Projeto ERP
 
+**Teste de rede em dois PCs.** Não foi possível realizar o teste com duas estações Windows porque não havia um segundo computador e um servidor compartilhado disponíveis. No teste local, duas conexões independentes ao LocalDB tentaram baixar o mesmo título simultaneamente. O caixa registrou uma única baixa. A instalação e a operação entre duas máquinas continuam sem validação.
+
 A versão de desenvolvimento atual é a [v0.15.1](v0.15.1/), com [instruções de teste de concorrência](v0.15.1/README.md).
 
 Versão [v0.15.0](v0.15.0/), com [instruções de centros de custo](v0.15.0/README.md).
