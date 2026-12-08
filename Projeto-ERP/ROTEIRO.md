@@ -26,6 +26,8 @@
 - [x] Hash de senha com salt, bloqueio temporário, cadastro pendente, permissões de consulta e gravação e trilha de auditoria inicial.
 - [x] Backup LocalDB com checksum e restauração em base separada verificada com DBCC CHECKDB e testes dos dados recuperados.
 - [ ] Definir permissões por cargo e filial, recuperação de contas e política de retenção da auditoria.
+- [x] Teste local de concorrência com duas sessões tentando baixar o mesmo título.
+- [ ] Testar duas estações Windows em rede com servidor compartilhado.
 - [ ] Mover autenticação e operações para um serviço intermediário, restringir o acesso direto ao banco e validar a segurança antes do uso multiusuário.
 - [ ] Validar escala do Windows, teclado e leitor de tela. Completar instalação, atualização, importação e exportação.
 
