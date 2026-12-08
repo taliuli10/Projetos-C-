@@ -12,7 +12,8 @@
 - [x] Cadastro de depósitos, transferências, ajustes com motivo e estoque mínimo por depósito.
 - [x] Inventário físico por produto e depósito, contagem, cancelamento e conciliação com proteção de reservas e registro de diferenças.
 - [ ] Avaliar lote, validade e números de série conforme a operação.
-- [ ] Parcelas, caixa e bancos, conciliação, centros de custo, contas vencidas, fluxo de caixa e relatórios com filtros e exportação.
+- [x] Caixa e banco fictício com baixas, conciliação por linha de extrato, títulos vencidos e fluxo previsto por vencimento.
+- [ ] Parcelas, centros de custo e ampliação dos relatórios com filtros e exportação.
 
 ## Implantação e segurança
 
