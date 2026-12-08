@@ -23,6 +23,7 @@
 
 ## Módulos por operação
 
-- [ ] Fiscal e contabilidade. Definir regime, localidades, documentos necessários, integração, plano de contas, fechamento e relatórios contábeis.
+- [x] Emissão e cancelamento de documentos fictícios de vendas, com registro do motivo, para a empresa de demonstração em Vitória–ES.
+- [ ] Fiscal e contabilidade de demonstração. Definir regime, localidades, documentos necessários, integração, plano de contas, fechamento e relatórios contábeis.
 - [ ] Avaliar produção, PDV, logística, serviços, CRM, RH e folha, patrimônio e manutenção.
 - [ ] Definir integrações com bancos, pagamentos, e-commerce, marketplaces, contabilidade e planilhas.
