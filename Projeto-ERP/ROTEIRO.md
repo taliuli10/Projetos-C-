@@ -18,7 +18,8 @@
 - [x] Caixa e banco fictício com baixas, conciliação por linha de extrato, títulos vencidos e fluxo previsto por vencimento.
 - [x] Relatórios de estoque por local, abaixo do mínimo, compras a receber, vendas por cliente e fluxo previsto, com exportação CSV.
 - [x] Condições de pagamento e parcelamento de títulos com baixas individuais e conciliação.
-- [ ] Centros de custo e margem por produto.
+- [x] Centros de custo, classificação de pedidos e relatório financeiro por centro.
+- [ ] Margem por produto.
 
 ## Implantação e segurança
 

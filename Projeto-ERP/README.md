@@ -1,6 +1,8 @@
 # Projeto ERP
 
-A versão de desenvolvimento atual é a [v0.14.0](v0.14.0/), com [instruções de parcelamento](v0.14.0/README.md).
+A versão de desenvolvimento atual é a [v0.15.0](v0.15.0/), com [instruções de centros de custo](v0.15.0/README.md).
+
+Versão [v0.14.0](v0.14.0/), com [instruções de parcelamento](v0.14.0/README.md).
 
 Versão [v0.13.0](v0.13.0/), com [instruções de relatórios operacionais](v0.13.0/README.md).
 
@@ -26,4 +28,4 @@ A [v0.3.0](v0.3.0/) introduziu os depósitos, as transferências, os ajustes e o
 
 A versão inicial é a [v0.1.0](v0.1.0/). Ela contém o login, a área de trabalho, o cadastro de produtos, os scripts de banco e o [guia de UI e UX](v0.1.0/docs/Guia%20de%20UI%20e%20UX%20do%20ERP.pdf).
 
-Para executar a versão atual, abra [Loader Completo.slnx](v0.14.0/Loader%20Completo.slnx) no Visual Studio Community. O projeto usa Windows Forms com .NET Framework 4.8 e SQL Server Express LocalDB.
+Para executar a versão atual, abra [Loader Completo.slnx](v0.15.0/Loader%20Completo.slnx) no Visual Studio Community. O projeto usa Windows Forms com .NET Framework 4.8 e SQL Server Express LocalDB.
