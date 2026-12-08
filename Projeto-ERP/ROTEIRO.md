@@ -7,7 +7,8 @@
 - [x] Consulta de saldo por depósito, liberações de reserva em cancelamento e baixa integral de títulos.
 - [x] Histórico de entradas e saídas por pedido e resumo de compras e vendas por período com CSV.
 - [x] Categorias e unidades vinculadas ao produto, com proteção da unidade após o primeiro registro de estoque ou pedido.
-- [ ] Completar cadastros de empresas, filiais, serviços, tabelas de preço, condições de pagamento e transportadoras.
+- [x] Empresas e filiais, vínculo do depósito à filial e seleção do local operacional.
+- [ ] Completar cadastros de serviços, tabelas de preço, condições de pagamento e transportadoras.
 - [x] Ordens de compra e venda com vários itens, descontos por item, reserva integral e recebimentos ou expedições parciais.
 - [x] Devoluções parciais ou totais de recebimentos e expedições, com estoque e estorno financeiro vinculados.
 - [x] Solicitação de cotação, comparação de propostas e conversão em ordem de compra. Aprovação administrativa de pedidos e ordens a partir da alçada configurada.
