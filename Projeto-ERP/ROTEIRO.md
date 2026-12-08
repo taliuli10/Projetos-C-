@@ -8,7 +8,8 @@
 - [x] Histórico de entradas e saídas por pedido e resumo de compras e vendas por período com CSV.
 - [x] Categorias e unidades vinculadas ao produto, com proteção da unidade após o primeiro registro de estoque ou pedido.
 - [ ] Completar cadastros de empresas, filiais, serviços, tabelas de preço, condições de pagamento e transportadoras.
-- [ ] Permitir pedidos com vários itens, recebimentos parciais, devoluções, descontos, cotações e alçadas de aprovação.
+- [x] Ordens de compra e venda com vários itens, descontos por item, reserva integral e recebimentos ou expedições parciais.
+- [ ] Devoluções, cotações e alçadas de aprovação.
 - [x] Cadastro de depósitos, transferências, ajustes com motivo e estoque mínimo por depósito.
 - [x] Inventário físico por produto e depósito, contagem, cancelamento e conciliação com proteção de reservas e registro de diferenças.
 - [ ] Avaliar lote, validade e números de série conforme a operação.
