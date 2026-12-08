@@ -16,7 +16,8 @@
 - [x] Inventário físico por produto e depósito, contagem, cancelamento e conciliação com proteção de reservas e registro de diferenças.
 - [ ] Avaliar lote, validade e números de série conforme a operação.
 - [x] Caixa e banco fictício com baixas, conciliação por linha de extrato, títulos vencidos e fluxo previsto por vencimento.
-- [ ] Parcelas, centros de custo e ampliação dos relatórios com filtros e exportação.
+- [x] Relatórios de estoque por local, abaixo do mínimo, compras a receber, vendas por cliente e fluxo previsto, com exportação CSV.
+- [ ] Parcelas, centros de custo e margem por produto.
 
 ## Implantação e segurança
 
