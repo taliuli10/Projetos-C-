@@ -8,7 +8,7 @@
 - [x] Histórico de entradas e saídas por pedido e resumo de compras e vendas por período com CSV.
 - [x] Categorias e unidades vinculadas ao produto, com proteção da unidade após o primeiro registro de estoque ou pedido.
 - [x] Empresas e filiais, vínculo do depósito à filial e seleção do local operacional.
-- [ ] Completar cadastros de serviços, tabelas de preço, condições de pagamento e transportadoras.
+- [ ] Completar cadastros de serviços, tabelas de preço e transportadoras.
 - [x] Ordens de compra e venda com vários itens, descontos por item, reserva integral e recebimentos ou expedições parciais.
 - [x] Devoluções parciais ou totais de recebimentos e expedições, com estoque e estorno financeiro vinculados.
 - [x] Solicitação de cotação, comparação de propostas e conversão em ordem de compra. Aprovação administrativa de pedidos e ordens a partir da alçada configurada.
@@ -17,7 +17,8 @@
 - [ ] Avaliar lote, validade e números de série conforme a operação.
 - [x] Caixa e banco fictício com baixas, conciliação por linha de extrato, títulos vencidos e fluxo previsto por vencimento.
 - [x] Relatórios de estoque por local, abaixo do mínimo, compras a receber, vendas por cliente e fluxo previsto, com exportação CSV.
-- [ ] Parcelas, centros de custo e margem por produto.
+- [x] Condições de pagamento e parcelamento de títulos com baixas individuais e conciliação.
+- [ ] Centros de custo e margem por produto.
 
 ## Implantação e segurança
 
