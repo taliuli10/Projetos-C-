@@ -6,7 +6,8 @@
 - [x] Clientes e fornecedores básicos, compra com recebimento e título a pagar, venda com reserva, expedição e título a receber.
 - [x] Consulta de saldo por depósito, liberações de reserva em cancelamento e baixa integral de títulos.
 - [x] Histórico de entradas e saídas por pedido e resumo de compras e vendas por período com CSV.
-- [ ] Completar cadastros de empresas, filiais, serviços, categorias, unidades, tabelas de preço, condições de pagamento e transportadoras.
+- [x] Categorias e unidades vinculadas ao produto, com proteção da unidade após o primeiro registro de estoque ou pedido.
+- [ ] Completar cadastros de empresas, filiais, serviços, tabelas de preço, condições de pagamento e transportadoras.
 - [ ] Permitir pedidos com vários itens, recebimentos parciais, devoluções, descontos, cotações e alçadas de aprovação.
 - [x] Cadastro de depósitos, transferências, ajustes com motivo e estoque mínimo por depósito.
 - [x] Inventário físico por produto e depósito, contagem, cancelamento e conciliação com proteção de reservas e registro de diferenças.
