@@ -2,7 +2,9 @@
 
 **Teste de rede em dois PCs.** Não foi possível realizar o teste com duas estações Windows porque não havia um segundo computador e um servidor compartilhado disponíveis. No teste local, duas conexões independentes ao LocalDB tentaram baixar o mesmo título simultaneamente. O caixa registrou uma única baixa. A instalação e a operação entre duas máquinas continuam sem validação.
 
-A versão de desenvolvimento atual é a [v0.16.0](v0.16.0/), com [instruções de margem por produto](v0.16.0/README.md).
+A versão de desenvolvimento atual é a [v0.17.0](v0.17.0/), com [instruções de transportadoras e entregas](v0.17.0/README.md).
+
+Versão [v0.16.0](v0.16.0/), com [instruções de margem por produto](v0.16.0/README.md).
 
 Versão [v0.15.1](v0.15.1/), com [instruções de teste de concorrência](v0.15.1/README.md).
 
@@ -34,4 +36,4 @@ A [v0.3.0](v0.3.0/) introduziu os depósitos, as transferências, os ajustes e o
 
 A versão inicial é a [v0.1.0](v0.1.0/). Ela contém o login, a área de trabalho, o cadastro de produtos, os scripts de banco e o [guia de UI e UX](v0.1.0/docs/Guia%20de%20UI%20e%20UX%20do%20ERP.pdf).
 
-Para executar a versão atual, abra [Loader Completo.slnx](v0.16.0/Loader%20Completo.slnx) no Visual Studio Community. O projeto usa Windows Forms com .NET Framework 4.8 e SQL Server Express LocalDB.
+Para executar a versão atual, abra [Loader Completo.slnx](v0.17.0/Loader%20Completo.slnx) no Visual Studio Community. O projeto usa Windows Forms com .NET Framework 4.8 e SQL Server Express LocalDB.
