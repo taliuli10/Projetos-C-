@@ -8,7 +8,8 @@
 - [x] Histórico de entradas e saídas por pedido e resumo de compras e vendas por período com CSV.
 - [ ] Completar cadastros de empresas, filiais, serviços, categorias, unidades, tabelas de preço, condições de pagamento e transportadoras.
 - [ ] Permitir pedidos com vários itens, recebimentos parciais, devoluções, descontos, cotações e alçadas de aprovação.
-- [ ] Administração de depósitos, transferência, ajustes, inventário e mínimos. Avaliar lote, validade e números de série.
+- [x] Cadastro de depósitos, transferências, ajustes com motivo e estoque mínimo por depósito.
+- [ ] Inventário com contagem e conciliação. Avaliar lote, validade e números de série.
 - [ ] Parcelas, caixa e bancos, conciliação, centros de custo, contas vencidas, fluxo de caixa e relatórios com filtros e exportação.
 
 ## Implantação e segurança
