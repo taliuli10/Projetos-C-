@@ -9,7 +9,8 @@
 - [ ] Completar cadastros de empresas, filiais, serviços, categorias, unidades, tabelas de preço, condições de pagamento e transportadoras.
 - [ ] Permitir pedidos com vários itens, recebimentos parciais, devoluções, descontos, cotações e alçadas de aprovação.
 - [x] Cadastro de depósitos, transferências, ajustes com motivo e estoque mínimo por depósito.
-- [ ] Inventário com contagem e conciliação. Avaliar lote, validade e números de série.
+- [x] Inventário físico por produto e depósito, contagem, cancelamento e conciliação com proteção de reservas e registro de diferenças.
+- [ ] Avaliar lote, validade e números de série conforme a operação.
 - [ ] Parcelas, caixa e bancos, conciliação, centros de custo, contas vencidas, fluxo de caixa e relatórios com filtros e exportação.
 
 ## Implantação e segurança
