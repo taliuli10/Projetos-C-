@@ -1,0 +1,88 @@
+﻿$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Data
+$baseTeste = 'ERP_InventarioTeste_' + [guid]::NewGuid().ToString('N')
+$conexao = [Data.SqlClient.SqlConnection]::new('Server=(localdb)\MSSQLLocalDB;Database=master;Integrated Security=True;Pooling=False')
+
+function Executar([string]$sql) {
+    $comando = $conexao.CreateCommand()
+    try {
+        $comando.CommandText = $sql
+        return $comando.ExecuteScalar()
+    } finally { $comando.Dispose() }
+}
+
+function Conferir($resultado, $esperado, [string]$etapa) {
+    if ($resultado -ne $esperado) { throw "$etapa (recebido $resultado, esperado $esperado)" }
+}
+
+function EsperarErro([string]$sql, [int]$numero) {
+    try { [void](Executar $sql) }
+    catch [Data.SqlClient.SqlException] {
+        if ($_.Exception.Number -ne $numero) { throw }
+        return
+    }
+    throw "A operação deveria ter retornado o erro $numero."
+}
+
+$criada = $false
+try {
+    $conexao.Open()
+    [void](Executar "CREATE DATABASE [$baseTeste]")
+    $criada = $true
+    $conexao.ChangeDatabase($baseTeste)
+    $pastaSql = Join-Path (Split-Path -Parent $PSScriptRoot) 'SQL'
+    foreach ($arquivo in 'acesso.sql','produtos.sql','operacao.sql','estoque.sql','inventario.sql','inventario.sql') {
+        $script = (Get-Content -LiteralPath (Join-Path $pastaSql $arquivo) -Raw -Encoding UTF8).Replace('SistemaLogin',$baseTeste)
+        foreach ($lote in ($script -split '(?im)^\s*GO[ \t]*\r?$')) {
+            if ($lote.Trim()) { [void](Executar $lote) }
+        }
+    }
+    [void](Executar "INSERT dbo.Produtos(Codigo,Nome,Preco) VALUES ('TESTE','Teste',2);
+        INSERT dbo.Parceiros(Nome,Cliente,Fornecedor) VALUES ('Teste',1,1);")
+    $id = Executar 'EXEC dbo.AbrirInventario 1,1'
+    EsperarErro 'EXEC dbo.AbrirInventario 1,1' 50201
+    EsperarErro "EXEC dbo.ConciliarInventario $id,-1" 50203
+    [void](Executar "EXEC dbo.ConciliarInventario $id,10.750")
+    EsperarErro "EXEC dbo.ConciliarInventario $id,30" 50202
+    Conferir (Executar "SELECT COUNT(*) FROM dbo.Inventarios i JOIN dbo.MovimentosEstoque m ON m.Id=i.MovimentoId
+        WHERE i.Id=$id AND m.DestinoId=1 AND m.OrigemId IS NULL AND m.Quantidade=10.750") 1 'Ajuste de entrada'
+
+    $id = Executar 'EXEC dbo.AbrirInventario 1,1'
+    [void](Executar "INSERT dbo.Pedidos(Tipo,Situacao,ParceiroId,ProdutoId,DepositoId,Quantidade,Preco,Vencimento)
+        VALUES ('V','aberto',1,1,1,4,2,GETDATE()); EXEC dbo.ProcessarPedido 1,'reservar';")
+    EsperarErro "EXEC dbo.ConciliarInventario $id,11" 50204
+    [void](Executar "EXEC dbo.CancelarInventario $id")
+    EsperarErro "EXEC dbo.CancelarInventario $id" 50202
+    EsperarErro "EXEC dbo.ConciliarInventario $id,0" 50202
+    $id = Executar 'EXEC dbo.AbrirInventario 1,1'
+    EsperarErro "EXEC dbo.ConciliarInventario $id,3.999" 50205
+    [void](Executar "EXEC dbo.ConciliarInventario $id,7.125")
+    Conferir (Executar 'SELECT COUNT(*) FROM dbo.Estoque WHERE Saldo=7.125 AND Reservado=4') 1 'Reserva preservada'
+    Conferir (Executar "SELECT COUNT(*) FROM dbo.Inventarios i JOIN dbo.MovimentosEstoque m ON m.Id=i.MovimentoId
+        WHERE i.Id=$id AND m.OrigemId=1 AND m.DestinoId IS NULL AND m.Quantidade=3.625") 1 'Ajuste de saída'
+    $id = Executar 'EXEC dbo.AbrirInventario 1,1'
+    [void](Executar "EXEC dbo.ConciliarInventario $id,7.125")
+    Conferir (Executar 'SELECT COUNT(*) FROM dbo.MovimentosEstoque') 2 'Contagem sem diferença'
+    Conferir (Executar 'SELECT COUNT(*) FROM dbo.Titulos') 0 'Inventário sem efeito financeiro'
+    [void](Executar "EXEC dbo.ProcessarPedido 1,'concluir'")
+    Conferir (Executar 'SELECT COUNT(*) FROM dbo.Titulos WHERE Valor=8') 1 'Expedição e financeiro'
+    $id = Executar 'EXEC dbo.AbrirInventario 1,1'
+    [void](Executar "EXEC dbo.ConciliarInventario $id,0")
+    Conferir (Executar 'SELECT Saldo FROM dbo.Estoque') 0 'Contagem física zero'
+    [void](Executar "INSERT dbo.Depositos(Nome) VALUES ('Secundário')")
+    $id = Executar 'EXEC dbo.AbrirInventario 1,2'
+    [void](Executar 'EXEC dbo.DefinirMinimoEstoque 1,1,5')
+    [void](Executar "BEGIN TRAN; EXEC dbo.ConciliarInventario $id,8; ROLLBACK;")
+    Conferir (Executar "SELECT COUNT(*) FROM dbo.Inventarios WHERE Id=$id AND Situacao='Aberto'") 1 'Rollback da conciliação'
+    Conferir (Executar 'SELECT Saldo FROM dbo.Estoque WHERE DepositoId=2') 0 'Rollback do saldo'
+    [void](Executar "EXEC dbo.ConciliarInventario $id,8")
+    Conferir (Executar 'SELECT Saldo FROM dbo.Estoque WHERE DepositoId=1') 0 'Isolamento por depósito'
+    Write-Output 'Inventário, reservas, expedição, financeiro e reaplicação da migração validados.'
+} finally {
+    try {
+        if ($criada) {
+            $conexao.ChangeDatabase('master')
+            [void](Executar "DROP DATABASE [$baseTeste]")
+        }
+    } finally { $conexao.Dispose() }
+}

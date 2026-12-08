@@ -1,0 +1,39 @@
+# Projeto ERP v0.4.0
+
+A versão acrescenta inventário físico por produto e depósito. O operador pode contar um item, conferir a diferença e rastrear o ajuste no histórico de estoque.
+
+## Executar
+
+1. No PowerShell do seu usuário Windows, execute `.\SQL\Configurar-LocalDB.ps1` a partir da pasta desta versão. O script cria ou atualiza o banco `SistemaLogin` da instância `(localdb)\MSSQLLocalDB`.
+2. Abra [Loader Completo.slnx](Loader%20Completo.slnx) no Visual Studio Community e pressione **F5**. O projeto requer o SDK e o Targeting Pack do .NET Framework 4.8.
+3. Se for uma base nova, use a tela de cadastro para criar a conta inicial com uma senha de 15 a 128 caracteres. Execute `.\SQL\Configurar-LocalDB.ps1 -AdministradorInicial SEU_USUARIO` com o mesmo usuário Windows para promover a conta indicada quando a base ainda não tem administrador. Entre pelo aplicativo e use **Operações → Usuários** para autorizar as outras contas.
+
+## Contar um produto
+
+1. Entre em **Área de trabalho → Operações → Inventário**. Escolha o produto e o depósito e clique em **Abrir contagem**. Só pode haver uma contagem aberta para a mesma combinação.
+2. Conte todas as unidades físicas daquele produto no depósito, inclusive as reservadas. Selecione a linha aberta e clique em **Informar contagem**. Digite a quantidade, inclusive zero se o depósito estiver vazio para esse produto.
+3. Clique em **Conciliar estoque** e confira o produto, o depósito, a quantidade e a diferença na confirmação. A grade guarda o saldo inicial e o resultado. Quando há diferença, a aba **Movimentações** identifica o ajuste pelo número do inventário.
+
+Uma compra, expedição, reserva, transferência, ajuste ou alteração do mínimo que atualize esse saldo durante a contagem exige cancelar e abrir uma nova contagem. Isso protege as operações registradas enquanto o operador conta. O sistema também impede que a quantidade física fique abaixo da reserva. Cancelar a contagem preserva o saldo. O inventário mantém os títulos financeiros e registra abertura, conciliação e cancelamento na auditoria.
+
+Para repetir os testes com dados fictícios, execute `.\testes\Testar-Inventario.ps1` no PowerShell. O script cria uma base temporária na instância LocalDB e a remove ao final.
+
+## Regras implementadas
+
+- Contas novas aguardam autorização. O perfil `usuario` é de consulta, o `operador` executa as rotinas de negócio e o `administrador` também administra os perfis. A gravação e a consulta revalidam o perfil no banco.
+- Senhas novas usam PBKDF2-SHA256 com salt individual. A senha anterior da v0.1.0 é substituída por hash no primeiro login válido ou ao provisionar essa conta como administrador inicial. Cinco erros bloqueiam a conta por 15 minutos. Use a versão nova para entrar depois da migração.
+- Cadastre clientes e fornecedores em **Operações**. A compra exige um fornecedor e a venda exige um cliente.
+- O recebimento de compra aumenta o saldo e gera um título a pagar. A reserva de venda diminui a disponibilidade. A expedição dá baixa no saldo e na reserva e gera um título a receber.
+- O cancelamento só está disponível antes da conclusão. Se houver reserva, o cancelamento devolve a disponibilidade. Pedidos concluídos exigirão um fluxo de devolução em uma próxima entrega.
+- A aba **Estoque** mostra o saldo, a reserva e o disponível. Em **Financeiro**, selecione o título para dar baixa. O banco impede a repetição do recebimento, da expedição e da baixa.
+- Em **Depósitos**, cadastre depósitos com nomes únicos. Em **Estoque**, selecione o produto e o depósito. Para um ajuste, escolha entrada ou saída, informe a quantidade e o motivo e clique em **Registrar movimento**. Para uma transferência, indique também o destino.
+- Saídas e transferências usam apenas o saldo disponível, calculado como saldo menos reserva. A transferência grava a saída da origem e a entrada no destino na mesma transação. Ajustes e transferências não geram títulos financeiros.
+- Para acompanhar mínimos, selecione o produto e o depósito, digite a quantidade mínima e clique em **Salvar mínimo**. O alerta usa o saldo disponível. Use **Somente abaixo do mínimo** para filtrar a grade.
+- **Movimentações** reúne o histórico de pedidos, ajustes e transferências. **Relatórios** filtra pelo período de conclusão em UTC, soma compras e vendas e exporta os totais em CSV.
+- As gravações de negócio, as mudanças de perfil e as tentativas de acesso a contas conhecidas têm trilha de auditoria. A gravação de negócio e a auditoria são confirmadas na mesma transação.
+
+## Escopo do ambiente
+
+O LocalDB é a base de desenvolvimento e opera com a identidade Windows do usuário. Num ambiente compartilhado, a aplicação precisa de um serviço intermediário com identidade própria e banco com privilégios mínimos. O proprietário da instância conserva os privilégios do SQL Server. As senhas legadas da v0.1.0 devem ser trocadas ou migradas antes de uma implantação real.
+
+Consulte o [roteiro do ERP](../ROTEIRO.md) para as próximas entregas.
