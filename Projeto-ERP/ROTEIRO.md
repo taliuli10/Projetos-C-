@@ -10,7 +10,7 @@
 - [ ] Completar cadastros de empresas, filiais, serviços, tabelas de preço, condições de pagamento e transportadoras.
 - [x] Ordens de compra e venda com vários itens, descontos por item, reserva integral e recebimentos ou expedições parciais.
 - [x] Devoluções parciais ou totais de recebimentos e expedições, com estoque e estorno financeiro vinculados.
-- [ ] Cotações e alçadas de aprovação.
+- [x] Solicitação de cotação, comparação de propostas e conversão em ordem de compra. Aprovação administrativa de pedidos e ordens a partir da alçada configurada.
 - [x] Cadastro de depósitos, transferências, ajustes com motivo e estoque mínimo por depósito.
 - [x] Inventário físico por produto e depósito, contagem, cancelamento e conciliação com proteção de reservas e registro de diferenças.
 - [ ] Avaliar lote, validade e números de série conforme a operação.
